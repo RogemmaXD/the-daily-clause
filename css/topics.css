@@ -1,0 +1,88 @@
+/* ---------- v6: topics, presenter, concept cards, classroom ---------- */
+.topics-card .card-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;margin-bottom:16px}
+.topics-card .card-head h3{margin:0}
+.topics-card .card-head p{margin:0;font-size:15px}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.topic-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:0;padding:16px 16px 14px;border-radius:14px;background:var(--surface-2);color:var(--ink);box-shadow:inset 4px 0 0 var(--desk);font:inherit;cursor:pointer;transition:transform .18s var(--ease),background-color .18s var(--ease);animation:rise .4s var(--ease) both;animation-delay:calc(var(--i,0) * 40ms)}
+.topic-tile:hover{background:var(--desk-soft);transform:translateY(-2px)}
+.topic-tile:focus-visible{outline:3px solid var(--desk);outline-offset:2px}
+.topic-name{font:800 17px/1.3 var(--font)}
+.topic-short{font-size:14px;color:var(--ink-2);line-height:1.4}
+.topic-n{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:12px}
+.topic-n svg{width:14px;height:14px}
+
+.topic-page .page-head h1{margin-bottom:4px}
+.topic-page>.row{margin:0 0 24px;flex-wrap:wrap;gap:12px}
+.rule-text{font-size:18px;line-height:1.6;margin:0 0 16px;max-width:70ch}
+.topic-rule{box-shadow:inset 0 4px 0 var(--desk),var(--shadow-sm)}
+.trap-why{display:block;margin-top:4px;font-size:14px;color:var(--ink-2)}
+.topic-nav{display:flex;justify-content:space-between;gap:12px;margin:24px 0 8px}
+.topic-dialog h4{margin:16px 0 8px;font:800 15px var(--font)}
+.topic-dialog .steps{margin:0}
+
+/* Presenter: large type for the back of the classroom */
+.present{display:flex;flex-direction:column;gap:24px;min-height:calc(100vh - 140px);max-width:1100px;margin:0 auto;padding:8px 0 24px}
+.slide-dots{display:flex;gap:6px}
+.slide-dots i{flex:1;height:6px;border-radius:3px;background:var(--inset);transition:background-color .3s var(--ease)}
+.slide-dots i.is-on{background:var(--desk)}
+.slide{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:40px 48px;border-radius:20px;background:var(--surface);box-shadow:inset 0 8px 0 var(--desk),var(--shadow-sm)}
+.slide.is-in{animation:slide-in .35s var(--ease) both}
+@keyframes slide-in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.slide .eyebrow{font-size:16px}
+.slide-title{font:800 clamp(40px,6vw,72px)/1.05 var(--font);margin:0;letter-spacing:-.01em}
+.slide-lead{font-size:clamp(22px,2.6vw,30px);line-height:1.45;margin:0;max-width:40ch}
+.slide-list{margin:0;padding-left:1.2em;font-size:clamp(22px,2.6vw,30px);line-height:1.5}
+.slide-list li{margin:8px 0}
+.slide-ex{display:grid;gap:24px}
+.slide-ex .ex-s{font-size:clamp(24px,3vw,34px);margin:0}
+.slide-ex .ex-why{font-size:20px;color:var(--ink-2);margin:4px 0 0}
+.slide .traps{font-size:24px}
+.slide .key-table{font-size:20px}
+.slide .q .sentence{font-size:clamp(24px,3vw,34px)}
+.slide-why{font-size:20px;line-height:1.5;padding:16px 20px;border-radius:14px;background:var(--desk-soft)}
+.slide-why p{margin:0}
+.slide-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+@media (max-width:760px){.slide{padding:24px 20px}.slide-foot .mono{display:none}}
+
+/* Concept review cards: used between parts, in waiting rooms and on level-ups */
+.concept-box{display:flex;flex-direction:column;gap:12px}
+.concept-host{min-height:188px;display:grid}
+.concept{padding:20px 24px;border-radius:16px;background:var(--surface);box-shadow:inset 4px 0 0 var(--desk,var(--primary)),var(--shadow-sm);animation:concept-in .4s var(--ease) both}
+.concept.is-tip{--desk:var(--ink-3)}
+.concept h3{margin:4px 0 8px;font:800 22px/1.25 var(--font)}
+.concept-rule{margin:0 0 12px;font-size:17px;line-height:1.55;color:var(--ink)}
+.concept-ex{margin:0 0 8px;font-size:16px;line-height:1.5}
+.concept-trap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;font-size:15px}
+.concept-trap s{color:var(--ink-3)}
+.concept-trap svg{width:16px;height:16px;color:var(--ink-3)}
+@keyframes concept-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.concept-ctrl{display:flex;align-items:center;gap:8px}
+.concept-meter{flex:1;height:4px;border-radius:2px;background:var(--inset);overflow:hidden}
+.concept-meter i{display:block;height:100%;width:0;background:var(--ink-3)}
+@keyframes concept-fill{from{width:0}to{width:100%}}
+.inter-review{margin:8px 0 16px}
+body.calm .concept,body.calm .slide.is-in{animation:none}
+@media (prefers-reduced-motion:reduce){.concept,.slide.is-in,.topic-tile{animation:none}.concept-meter i{animation:none!important;width:100%}}
+
+/* Waiting room: steps to join, then review */
+.wait-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:start;margin-top:24px;text-align:left}
+.wait-grid h3{margin:0 0 12px;font:800 17px var(--font)}
+.join-steps{margin:0;padding:0;list-style:none;counter-reset:js;display:grid;gap:12px}
+.join-steps li{counter-increment:js;display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start;font-size:16px;line-height:1.45}
+.join-steps li::before{content:counter(js);display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--surface-2);font:800 15px var(--font);color:var(--ink)}
+.warmup{margin-top:16px}
+@media (max-width:860px){.wait-grid{grid-template-columns:1fr}}
+
+/* Classroom hub on home */
+.class-hub{margin-top:32px}
+.class-hub .hub-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.hub-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:0;padding:20px;border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm);font:inherit;cursor:pointer;transition:transform .18s var(--ease)}
+.hub-card:hover{transform:translateY(-2px)}
+.hub-card:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.hub-card svg{width:22px;height:22px;color:var(--ink-2)}
+.hub-card b{font:800 18px/1.3 var(--font)}
+.hub-card span{font-size:14px;line-height:1.45;color:var(--ink-2)}
+.present-pick h4{margin:16px 0 8px;font:800 15px var(--font)}
+.present-pick h4:first-child{margin-top:0}
+.present-pick .row{gap:8px;flex-wrap:wrap}
+.concept mark,.slide mark,.topic-dialog mark{background:var(--desk-soft,var(--inset));color:inherit;padding:0 .08em;border-radius:6px;box-shadow:inset 0 -3px 0 var(--desk,var(--ink-3))}
